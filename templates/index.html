@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080914">
+<title>Небольшой сюрприз ❤️</title>
+<style>
+:root{--bg:#080914;--panel:rgba(20,22,43,.72);--line:rgba(194,190,255,.18);--white:#f7f5ff;--muted:#b9bad1;--pink:#ff9ccf;--violet:#a9a5ff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 18% 18%,#252044 0,transparent 38%),radial-gradient(ellipse at 85% 80%,#29182f 0,transparent 38%),#080914}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:26px 16px}
+.shell{width:min(680px,100%);border:1px solid var(--line);background:linear-gradient(145deg,rgba(24,25,48,.88),rgba(12,13,28,.83));backdrop-filter:blur(18px);border-radius:28px;box-shadow:0 28px 100px #0008;overflow:hidden}
+.topline{display:flex;align-items:center;justify-content:space-between;padding:19px 22px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.progress{height:3px;background:#ffffff10}.bar{height:100%;width:20%;background:linear-gradient(90deg,var(--pink),var(--violet));transition:width .6s}
+.stage{display:none;padding:clamp(26px,6vw,54px);min-height:440px;animation:appear .55s ease}.stage.active{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--pink);font-size:11px;letter-spacing:.25em;text-transform:uppercase;margin-bottom:16px}
+h1{font-size:clamp(30px,7vw,48px);font-weight:500;line-height:1.12;letter-spacing:-.04em;margin:0 0 16px}
+h2{font-size:clamp(25px,5vw,36px);font-weight:500;line-height:1.2;margin:0 0 14px}
+p{color:var(--muted);line-height:1.7;font-size:15px;margin:0 auto 22px;max-width:480px}
+.glow{color:#ffd2e9;text-shadow:0 0 28px #ff8ecb88}
+.btn{appearance:none;border:1px solid #ffffff25;background:linear-gradient(110deg,#e98cbd,#a19aff);color:#171326;border-radius:999px;padding:14px 23px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 28px #b78ae944;transition:.2s;min-width:160px}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:active{transform:scale(.98)}
+.btn.secondary{background:#ffffff0a;color:var(--white);box-shadow:none;border-color:var(--line)}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.envelope{width:150px;height:112px;margin:0 auto 28px;position:relative;filter:drop-shadow(0 14px 24px #0008);cursor:pointer;animation:float 3s ease-in-out infinite}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,#f3a6d0,#9b91f2);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-radius:12px}
+.envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffd2e8,#c2baff);clip-path:polygon(0 0,50% 58%,100% 0);border-radius:12px}
+.seal{position:absolute;z-index:2;left:calc(50% - 17px);top:54px;width:34px;height:34px;border-radius:50%;background:#fff2fa;color:#bd5b96;display:grid;place-items:center;font-size:17px}
+@keyframes float{50%{transform:translateY(-8px)}}
+.choicegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(460px,100%);margin:8px auto 18px}
+.choice{border:1px solid var(--line);background:#ffffff08;border-radius:17px;padding:17px 12px;color:var(--white);font:inherit;cursor:pointer;transition:.2s;min-height:78px}
+.choice:hover,.choice.selected{border-color:#f5a6d1;background:#f5a6d119;transform:translateY(-2px)}
+.choice small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.meter{height:8px;background:#ffffff12;border-radius:20px;overflow:hidden;width:min(390px,100%);margin:10px auto 22px}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--violet));transition:width .8s}
+.orbit{width:190px;height:190px;border:1px solid #d6c5ff33;border-radius:50%;display:grid;place-items:center;position:relative;margin:0 auto 24px;box-shadow:inset 0 0 40px #a99aff12,0 0 45px #a99aff12}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffb7df44;border-radius:50%;inset:18px;animation:spin 12s linear infinite}
+.orbit:after{inset:-10px;border-style:dashed;animation-direction:reverse;animation-duration:28s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bigheart{font-size:68px;filter:drop-shadow(0 0 22px #ff8ecb);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.finalnote{padding:20px;border:1px solid #ffc0e533;background:#ffb4df0b;border-radius:18px;max-width:470px;margin:8px auto 22px}
+.finalnote p{margin:0;color:#f0ddec}
+.footer{padding:0 22px 18px;text-align:center;color:#74758f;font-size:10px;letter-spacing:.08em}
+#toast{position:fixed;z-index:4;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#24233c;border:1px solid var(--line);border-radius:99px;padding:11px 17px;color:white;font-size:13px;transition:.3s;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:480px){.stage{min-height:480px}.choicegrid{grid-template-columns:1fr}.choice{min-height:60px}.topline{padding:16px}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="wrap"><main class="shell">
+ <div class="topline"><span>✦ маленький сюрприз</span><span id="counter">01 / 05</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+
+ <section class="stage active" data-stage="0">
+  <div class="eyebrow">для одного особенного человека</div>
+  <div class="envelope" id="envelope"><div class="seal">♥</div></div>
+  <h1>У меня есть кое-что <span class="glow">для тебя</span></h1>
+  <p>Небольшой интерактивный сюрприз. Тут всего несколько шагов — обещаю, оно того стоит.</p>
+  <button class="btn" onclick="go(1)">Открыть письмо ✨</button>
+ </section>
+
+ <section class="stage" data-stage="1">
+  <div class="eyebrow">шаг 01 · маленький вопрос</div>
+  <h2>Как думаешь, что я приготовил?</h2>
+  <p>Выбирай любой вариант. Правильного ответа тут нет — это просто часть сюрприза.</p>
+  <div class="choicegrid">
+   <button class="choice" onclick="pick(this,'Почти угадала 😉')">Что-то милое<small>мне нравится этот вариант</small></button>
+   <button class="choice" onclick="pick(this,'Есть немного магии ✨')">Немного магии<small>может быть, и так</small></button>
+   <button class="choice" onclick="pick(this,'Главное — внимание ❤️')">Секретное послание<small>уже ближе</small></button>
+   <button class="choice" onclick="pick(this,'Вот это настрой 😄')">Всё сразу<small>смелая версия</small></button>
+  </div>
+  <div class="actions"><button class="btn" id="next1" disabled onclick="go(2)" style="opacity:.4">Продолжить</button></div>
+ </section>
+
+ <section class="stage" data-stage="2">
+  <div class="eyebrow">шаг 02 · немного тепла</div>
+  <div class="orbit"><div class="bigheart">♥</div></div>
+  <h2>Есть люди, которые делают день лучше</h2>
+  <p>Иногда достаточно одного сообщения, одной шутки или просто мысли о человеке — и обычный день уже не такой обычный.</p>
+  <button class="btn" onclick="go(3)">Дальше ❤️</button>
+ </section>
+
+ <section class="stage" data-stage="3">
+  <div class="eyebrow">шаг 03 · собери сияние</div>
+  <h2>Поймай все звёздочки</h2>
+  <p>Нажимай на светящиеся точки. Нужно собрать пять — и откроется последняя часть.</p>
+  <div class="meter"><span id="meterfill"></span></div>
+  <div id="starsgame" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:6px 0 22px"></div>
+  <div class="actions"><button class="btn" id="next3" disabled onclick="go(4)" style="opacity:.4">Узнать финал</button></div>
+ </section>
+
+ <section class="stage" data-stage="4">
+  <div class="eyebrow">для тебя · от всего сердца</div>
+  <div class="bigheart" style="margin:4px 0 18px">♡</div>
+  <h2>Ты — моё любимое уведомление</h2>
+  <div class="finalnote"><p>Спасибо, что появилась в моей жизни. Мне очень нравится наше общение, твой характер и то, как с тобой даже простые моменты становятся особенными. Этот маленький сайт — просто способ напомнить тебе, что ты мне дорога. ❤️</p></div>
+  <p style="font-size:12px">P.S. Можешь пройти всё ещё раз, если захочешь ✨</p>
+  <button class="btn secondary" onclick="restart()">Сначала ещё раз ↻</button>
+ </section>
+ <div class="footer">СДЕЛАНО С ТЕПЛОМ · 2026</div>
+</main></div>
+<div id="toast"></div>
+<script>
+let current=0, caught=0;
+function go(n){document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('active',+s.dataset.stage===n));current=n;document.getElementById('counter').textContent=String(n+1).padStart(2,'0')+' / 05';document.getElementById('bar').style.width=((n+1)*20)+'%';if(n===3)initGame();window.scrollTo(0,0)}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1500)}
+function pick(el,msg){document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');let b=document.getElementById('next1');b.disabled=false;b.style.opacity=1;toast(msg)}
+function initGame(){if(document.getElementById('starsgame').children.length)return;let g=document.getElementById('starsgame');for(let i=0;i<5;i++){let b=document.createElement('button');b.textContent='✦';b.setAttribute('aria-label','Собрать звёздочку');b.style.cssText='width:52px;height:52px;border-radius:50%;border:1px solid #d8c6ff55;background:#ffffff0c;color:#c9c2ff;font-size:25px;cursor:pointer;transition:.25s;box-shadow:0 0 20px #b5a2ff22';b.onclick=()=>{if(b.disabled)return;b.disabled=true;b.textContent='✧';b.style.transform='scale(.7)';b.style.opacity='.35';caught++;document.getElementById('meterfill').style.width=(caught*20)+'%';if(caught===5){let n=document.getElementById('next3');n.disabled=false;n.style.opacity=1;toast('Все звёзды собраны! ✨')}else toast('Есть! Ещё '+(5-caught))};g.appendChild(b)}}
+function restart(){caught=0;document.getElementById('starsgame').innerHTML='';document.getElementById('meterfill').style.width='0';let b=document.getElementById('next3');b.disabled=true;b.style.opacity=.4;let b1=document.getElementById('next1');b1.disabled=true;b1.style.opacity=.4;document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));go(0)}
+// Ambient drifting stars
+const c=document.getElementById('stars'),ctx=c.getContext('2d');let W,H,D,pts=[];
+function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;ctx.setTransform(D,0,0,D,0,0);pts=Array.from({length:Math.min(95,Math.floor(W*H/9000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,v:Math.random()*.25+.04,a:Math.random()*.5+.15}))}
+function sky(){ctx.clearRect(0,0,W,H);for(let p of pts){p.y-=p.v;if(p.y<0){p.y=H;p.x=Math.random()*W}ctx.beginPath();ctx.fillStyle=`rgba(220,213,255,${p.a})`;ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}requestAnimationFrame(sky)}
+addEventListener('resize',resize);resize();sky();
+</script>
+</body></html>
