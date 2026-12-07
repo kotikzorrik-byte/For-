@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090713">
+<title>Тебе. С любовью ✦</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#fff8fc;--muted:#c8bccc;--pink:#ff9acb;--rose:#f36fae;--lilac:#b7a2ff;--gold:#ffe1a6;--glass:rgba(28,18,43,.62);--line:rgba(255,220,245,.17)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100%;color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;background:#090713;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;z-index:-3;background:radial-gradient(ellipse at 16% 18%,#49234d88,transparent 35%),radial-gradient(ellipse at 82% 32%,#292a6680,transparent 36%),radial-gradient(ellipse at 50% 90%,#56244366,transparent 38%),#090713;animation:nebula 18s ease-in-out infinite alternate}
+@keyframes nebula{to{transform:translate3d(2%,-2%,0) scale(1.06);filter:hue-rotate(14deg)}}
+#sky,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:-1}#fx{z-index:20}
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;padding:24px 14px}
+.card{position:relative;width:min(760px,100%);min-height:min(760px,calc(100svh - 36px));border:1px solid var(--line);border-radius:32px;overflow:hidden;background:linear-gradient(145deg,rgba(39,24,55,.83),rgba(14,12,29,.83));box-shadow:0 35px 120px #0009,inset 0 1px #ffffff12;backdrop-filter:blur(24px)}
+.card:before,.card:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(2px)}
+.card:before{width:290px;height:290px;top:-170px;right:-80px;background:radial-gradient(circle,#ff9acb22,transparent 68%)}
+.card:after{width:360px;height:360px;bottom:-240px;left:-130px;background:radial-gradient(circle,#a995ff20,transparent 68%)}
+.header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #ffffff12;color:#d8c9df;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:9px}.brand i{font-style:normal;color:var(--pink);font-size:17px;text-shadow:0 0 18px #ff9acb}
+.counter{font-variant-numeric:tabular-nums;color:#bdaecb}
+.progress{height:3px;background:#ffffff0c;position:relative;z-index:2}.progress span{display:block;height:100%;width:14.28%;background:linear-gradient(90deg,var(--rose),var(--lilac),var(--gold));box-shadow:0 0 14px #ff9acb;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.stage{display:none;position:relative;z-index:2;min-height:610px;padding:clamp(28px,6vw,66px);text-align:center;align-items:center;justify-content:center;flex-direction:column}
+.stage.active{display:flex;animation:stageIn .85s cubic-bezier(.2,.8,.2,1) both}
+@keyframes stageIn{from{opacity:0;transform:translateY(24px) scale(.985);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+.kicker{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--pink);margin:0 0 18px}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:-.035em}
+h1{font-size:clamp(39px,8vw,68px);line-height:1.04;margin:0 0 20px}
+h2{font-size:clamp(29px,6vw,46px);line-height:1.12;margin:0 0 16px}
+p{max-width:520px;color:var(--muted);font-size:15px;line-height:1.8;margin:0 auto 25px}
+.shine{background:linear-gradient(100deg,#fff4f9 5%,#ffacd3 38%,#c3b4ff 72%,#fff0c9);background-clip:text;-webkit-background-clip:text;color:transparent;background-size:220%;animation:shimmer 5s linear infinite}
+@keyframes shimmer{to{background-position:220% center}}
+.btn{border:1px solid #ffffff28;border-radius:999px;padding:14px 24px;background:linear-gradient(110deg,#ffafd4,#b8a7ff);color:#21152b;font:700 13px "DM Sans",sans-serif;letter-spacing:.02em;cursor:pointer;min-width:170px;box-shadow:0 10px 35px #d88cc34a;transition:transform .25s,box-shadow .25s,filter .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 15px 42px #d88cc36a;filter:brightness(1.06)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:#ffffff09;color:var(--ink);box-shadow:none;border-color:var(--line)}
+.actions{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.envelope-wrap{height:180px;display:grid;place-items:center;margin-bottom:14px;perspective:900px}
+.envelope{width:190px;height:132px;position:relative;cursor:pointer;filter:drop-shadow(0 24px 25px #0007);animation:levitate 4s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes levitate{50%{transform:translateY(-12px) rotate(-2deg)}}
+.env-body{position:absolute;inset:0;border-radius:12px;background:linear-gradient(140deg,#f9b4d5,#9b8ce5);overflow:hidden}
+.env-body:before,.env-body:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}
+.env-body:before{left:0;border-width:0 95px 80px 0;border-color:transparent transparent #e58ebd transparent}
+.env-body:after{right:0;border-width:0 0 80px 95px;border-color:transparent transparent #c19ae8 transparent}
+.flap{position:absolute;inset:0 0 auto;height:85px;background:linear-gradient(145deg,#ffe0ef,#c9baff);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3}
+.seal{position:absolute;z-index:4;left:calc(50% - 19px);top:56px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff2f8;color:#c45b91;box-shadow:0 3px 12px #6d386655;font-size:19px}
+.letter{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;height:95px;border-radius:8px;background:#fff9f5;transition:transform .8s;display:grid;place-items:center;color:#9c6a91;font-family:"Playfair Display",serif}
+.envelope.open .flap{transform:rotateX(180deg)}.envelope.open .letter{transform:translateY(-70px)}
+.halo{width:210px;height:210px;border-radius:50%;display:grid;place-items:center;position:relative;margin:4px auto 28px;background:radial-gradient(circle,#ff94cb25,transparent 66%)}
+.halo:before,.halo:after{content:"";position:absolute;inset:4px;border:1px solid #ffc2e755;border-radius:50%;animation:orbit 16s linear infinite}
+.halo:after{inset:-14px;border-style:dashed;border-color:#b8a8ff55;animation-direction:reverse;animation-duration:25s}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.heart{font-size:82px;line-height:1;filter:drop-shadow(0 0 18px #ff75b8) drop-shadow(0 0 44px #ff75b866);animation:heartbeat 1.8s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.13)}24%{transform:scale(1)}36%{transform:scale(1.08)}}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:min(500px,100%);margin:10px auto 18px}
+.choice{border:1px solid var(--line);border-radius:18px;padding:18px 14px;background:#ffffff08;color:var(--ink);font:500 14px "DM Sans",sans-serif;cursor:pointer;transition:.25s;min-height:76px}
+.choice:hover,.choice.selected{border-color:#ffadd4;background:#ff9acb18;transform:translateY(-3px);box-shadow:0 10px 25px #ff9acb13}
+.choice small{display:block;color:#bbaec4;font-size:11px;margin-top:6px}
+.glass-panel{width:min(540px,100%);border:1px solid var(--line);border-radius:22px;padding:22px;background:linear-gradient(140deg,#ffffff0d,#ffffff04);box-shadow:inset 0 1px #ffffff0d,0 20px 45px #0002}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 18px}
+.memory{min-height:118px;border:1px solid #ffffff1c;border-radius:16px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px;color:var(--ink);transition:.3s}
+.memory b{font-size:27px;font-weight:400}.memory span{font-size:11px;color:#c7b8d0;line-height:1.4}
+.memory:hover{transform:translateY(-5px);border-color:#ffadd455}
+.gamebox{width:min(480px,100%);padding:18px;border:1px solid var(--line);border-radius:22px;background:#ffffff08}
+.game-top{display:flex;justify-content:space-between;color:#d6c7df;font-size:12px;margin-bottom:14px}
+.meter{height:6px;background:#ffffff12;border-radius:10px;overflow:hidden;margin-bottom:18px}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--lilac),var(--gold));transition:width .4s}
+.starfield{height:165px;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 50%,#b89bff16,transparent 70%),#09071366;border:1px solid #ffffff10}
+.starbtn{position:absolute;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff0c;color:#ffe5b5;font-size:25px;cursor:pointer;text-shadow:0 0 14px #ffe1a6;animation:twinkle 1.7s ease-in-out infinite alternate;transition:.25s}
+.starbtn:hover{transform:scale(1.25)}.starbtn.caught{opacity:0;transform:scale(1.8);pointer-events:none}
+@keyframes twinkle{to{filter:brightness(1.7);text-shadow:0 0 25px #ffe1a6}}
+.letter-card{position:relative;width:min(520px,100%);padding:30px 26px;border:1px solid #ffd0e444;border-radius:22px;background:linear-gradient(145deg,#fff9f20f,#ffb4d90a);box-shadow:0 18px 60px #0003}
+.letter-card:before{content:"✦";position:absolute;top:-14px;left:24px;color:var(--gold);font-size:26px;text-shadow:0 0 20px #ffe1a6}
+.letter-text{font-family:"Playfair Display",Georgia,serif;font-size:clamp(17px,3.5vw,21px);line-height:1.8;color:#f6e8f1;min-height:130px}
+.signature{margin-top:18px;color:var(--pink);font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.final-orb{position:relative;width:230px;height:230px;margin:0 auto 25px;display:grid;place-items:center}
+.final-orb:before,.final-orb:after{content:"";position:absolute;inset:0;border:1px solid #ffb4dc55;border-radius:50%;box-shadow:0 0 35px #ff9acb22;animation:orbit 18s linear infinite}
+.final-orb:after{inset:20px;border-style:dashed;border-color:#c2b4ff66;animation-direction:reverse;animation-duration:24s}
+.final-heart{font-size:96px;filter:drop-shadow(0 0 35px #ff8fc7);animation:heartbeat 1.8s infinite}
+.footer{position:relative;z-index:2;text-align:center;padding:0 18px 20px;color:#85758e;font-size:9px;letter-spacing:.23em;text-transform:uppercase}
+#toast{position:fixed;z-index:30;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#21172f;border:1px solid var(--line);border-radius:99px;padding:12px 18px;color:white;font-size:12px;box-shadow:0 10px 35px #0008;transition:.3s;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.skip{position:absolute;top:16px;right:18px;border:0;background:transparent;color:#b9a9c8;font-size:11px;cursor:pointer}
+@media(max-width:540px){.wrap{padding:10px}.card{border-radius:25px;min-height:calc(100svh - 20px)}.stage{min-height:610px;padding:30px 20px}.header{padding:16px}.choices{grid-template-columns:1fr 1fr;gap:8px}.choice{padding:14px 9px;font-size:12px;min-height:70px}.memory-grid{gap:7px}.memory{min-height:104px;padding:8px}.memory span{font-size:10px}.gamebox{padding:13px}}
+@media(max-height:740px){.stage{min-height:560px;padding-top:24px;padding-bottom:24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="fx"></canvas><div class="noise"></div>
+<div class="wrap"><main class="card">
+ <header class="header"><div class="brand"><i>✦</i> только для тебя</div><div class="counter" id="counter">01 / 07</div></header>
+ <div class="progress"><span id="progress"></span></div>
+
+ <section class="stage active" data-stage="0">
+  <div class="kicker">есть кое-что особенное</div>
+  <div class="envelope-wrap"><div class="envelope" id="envelope" aria-label="Открыть конверт"><div class="env-body"></div><div class="letter">для тебя ✦</div><div class="flap"></div><div class="seal">♥</div></div></div>
+  <h1>Один маленький<br><span class="shine">секрет для тебя</span></h1>
+  <p>Я кое-что приготовил. Не торопись — здесь каждый следующий экран сделан с теплом.</p>
+  <button class="btn" onclick="openLetter()">Открыть письмо ✨</button>
+ </section>
+
+ <section class="stage" data-stage="1">
+  <div class="kicker">глава первая · любопытство</div>
+  <h2>Какое настроение<br>у этого вечера?</h2>
+  <p>Выбери то, что ближе. Это маленькая часть нашего сюрприза.</p>
+  <div class="choices">
+   <button class="choice" onclick="choose(this,'Тогда добавим немного волшебства ✨')">✨ Немного магии<small>чтобы вечер сиял</small></button>
+   <button class="choice" onclick="choose(this,'Улыбка — уже отличный план ☺️')">☺️ Улыбка до ушей<small>самый хороший вариант</small></button>
+   <button class="choice" onclick="choose(this,'Тихие моменты тоже особенные 🌙')">🌙 Тихий уют<small>без лишнего шума</small></button>
+   <button class="choice" onclick="choose(this,'Тогда лови целую галактику 💫')">💫 Космос эмоций<small>побольше впечатлений</small></button>
+  </div>
+  <div class="actions"><button class="btn" id="choiceNext" disabled onclick="go(2)" style="opacity:.4">Продолжить →</button></div>
+ </section>
+
+ <section class="stage" data-stage="2">
+  <div class="kicker">глава вторая · маленькое признание</div>
+  <div class="halo"><div class="heart">♥</div></div>
+  <h2>Знаешь, что я заметил?</h2>
+  <p>Некоторые люди умеют менять настроение одним сообщением. И это вроде бы мелочь, но именно из таких мелочей и складываются самые тёплые дни.</p>
+  <button class="btn" onclick="go(3)">Мне нравится продолжение →</button>
+ </section>
+
+ <section class="stage" data-stage="3">
+  <div class="kicker">глава третья · несколько важных вещей</div>
+  <h2>Из чего складывается<br><span class="shine">особенное общение</span></h2>
+  <p>Нажми на карточки — внутри спрятаны маленькие мысли.</p>
+  <div class="memory-grid">
+   <button class="memory" onclick="toast('Твои сообщения умеют делать день светлее 💌')"><b>💌</b><span>Твои сообщения</span></button>
+   <button class="memory" onclick="toast('Даже обычные шутки потом вспоминаются с улыбкой ☺️')"><b>☁️</b><span>Наши шутки</span></button>
+   <button class="memory" onclick="toast('С тобой даже паузы не кажутся неловкими 🌙')"><b>🌙</b><span>Лёгкость рядом</span></button>
+  </div>
+  <div class="glass-panel"><p style="margin:0;font-size:13px">И самое классное — это всё не нужно специально придумывать. Оно просто появляется, когда общение настоящее.</p></div>
+  <button class="btn" style="margin-top:22px" onclick="go(4)">Дальше ✦</button>
+ </section>
+
+ <section class="stage" data-stage="4">
+  <div class="kicker">глава четвёртая · собери созвездие</div>
+  <h2>Поймай пять звёзд</h2>
+  <p>Каждая звёздочка — ещё один шаг к финалу. Лови их, пока они мерцают.</p>
+  <div class="gamebox">
+   <div class="game-top"><span>СОЗВЕЗДИЕ</span><span id="score">0 / 5</span></div>
+   <div class="meter"><span id="meter"></span></div>
+   <div class="starfield" id="starfield"></div>
+  </div>
+  <div class="actions"><button class="btn" id="gameNext" disabled onclick="go(5)" style="opacity:.4">Открыть послание →</button></div>
+ </section>
+
+ <section class="stage" data-stage="5">
+  <div class="kicker">глава пятая · то, что хотелось сказать</div>
+  <div class="letter-card">
+   <div class="letter-text" id="typed"></div>
+   <div class="signature">с теплом · от меня тебе</div>
+  </div>
+  <button class="btn" id="finalNext" style="margin-top:25px;opacity:0" onclick="go(6)">Ещё один момент… ✨</button>
+ </section>
+
+ <section class="stage" data-stage="6">
+  <div class="kicker">последняя глава · но не последнее слово</div>
+  <div class="final-orb"><div class="final-heart">♡</div></div>
+  <h1><span class="shine">Ты — чудесная</span></h1>
+  <p>Спасибо, что ты есть в моей жизни. Пусть у тебя будет побольше поводов улыбаться, приятных неожиданностей и людей, рядом с которыми можно быть собой.</p>
+  <div class="glass-panel" style="margin-bottom:20px"><p style="margin:0;color:#f3dce9">И если этот маленький сайт подарил тебе хотя бы одну улыбку — значит, всё было не зря. ❤️</p></div>
+  <div class="actions"><button class="btn" onclick="celebrate()">Нажми на маленькое чудо ✨</button><button class="btn ghost" onclick="restart()">Посмотреть ещё раз ↻</button></div>
+ </section>
+ <div class="footer">сделано с теплом · для одного особенного человека</div>
+</main></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+let current=0,caught=0,typingTimer=null;
+function go(n){
+ document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('active',Number(s.dataset.stage)===n));
+ current=n;$('#counter').textContent=String(n+1).padStart(2,'0')+' / 07';$('#progress').style.width=((n+1)/7*100)+'%';
+ if(n===4)initStars();if(n===5)typeLetter();if(n===6)celebrate();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1900)}
+function openLetter(){$('#envelope').classList.add('open');setTimeout(()=>go(1),650)}
+function choose(el,msg){document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');const b=$('#choiceNext');b.disabled=false;b.style.opacity=1;toast(msg)}
+function initStars(){
+ if($('#starfield').dataset.ready)return;$('#starfield').dataset.ready='1';
+ const field=$('#starfield');
+ for(let i=0;i<5;i++){const b=document.createElement('button');b.className='starbtn';b.textContent='✦';b.setAttribute('aria-label','Поймать звезду');b.style.left=(8+Math.random()*78)+'%';b.style.top=(8+Math.random()*68)+'%';b.style.animationDelay=(Math.random()*1.5)+'s';b.onclick=()=>{if(b.classList.contains('caught'))return;b.classList.add('caught');caught++;$('#score').textContent=caught+' / 5';$('#meter').style.width=(caught*20)+'%';if(caught===5){$('#gameNext').disabled=false;$('#gameNext').style.opacity=1;toast('Созвездие собрано! ✨')}else toast('Поймала! Осталось '+(5-caught))};field.appendChild(b)}
+}
+const message='Мне очень нравится наше общение. В нём есть что-то особенное: твои сообщения, твой характер, наши шутки и то, как даже самый обычный разговор может поднять настроение. Я не знаю, куда приведёт нас время, но точно знаю одно — я рад, что однажды мы начали общаться. И мне хотелось сделать для тебя что-то маленькое, но по-настоящему тёплое. ❤️';
+function typeLetter(){if($('#typed').dataset.done)return;$('#typed').dataset.done='1';let i=0;const speed=24;function tick(){if(i<message.length){$('#typed').textContent+=message[i++];typingTimer=setTimeout(tick,speed)}else $('#finalNext').style.opacity=1}tick()}
+function restart(){caught=0;clearTimeout(typingTimer);$('#typed').textContent='';delete $('#typed').dataset.done;$('#finalNext').style.opacity=0;$('#starfield').innerHTML='';delete $('#starfield').dataset.ready;$('#score').textContent='0 / 5';$('#meter').style.width='0';$('#gameNext').disabled=true;$('#gameNext').style.opacity=.4;$('#choiceNext').disabled=true;$('#choiceNext').style.opacity=.4;document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));$('#envelope').classList.remove('open');go(0)}
+function celebrate(){const c=$('#fx'),ctx=c.getContext('2d');const d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);const bits=Array.from({length:110},()=>({x:innerWidth*.5+(Math.random()-.5)*180,y:innerHeight*.52+(Math.random()-.5)*80,vx:(Math.random()-.5)*8,vy:-Math.random()*8-2,life:65+Math.random()*45,r:2+Math.random()*3,rot:Math.random()*6,kind:Math.random()>.5?'♥':'✦'}));function frame(){ctx.clearRect(0,0,innerWidth,innerHeight);let alive=false;for(const p of bits){if(p.life<=0)continue;alive=true;p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.life--;ctx.globalAlpha=Math.min(1,p.life/25);ctx.fillStyle=['#ff9acb','#c4b3ff','#ffe1a6','#fff3fa'][Math.floor(p.r)%4];ctx.font=(p.r*5)+'px serif';ctx.fillText(p.kind,p.x,p.y)}ctx.globalAlpha=1;if(alive)requestAnimationFrame(frame);else ctx.clearRect(0,0,innerWidth,innerHeight)}frame()}
+const sky=$('#sky'),sctx=sky.getContext('2d');let W=0,H=0,stars=[];
+function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;sky.width=W*d;sky.height=H*d;sctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(130,Math.floor(W*H/6500))},()=>({x:Math.random()*W,y:Math.random()*H,r:.3+Math.random()*1.3,a:.15+Math.random()*.7,v:.08+Math.random()*.22,phase:Math.random()*6}))}
+function skyFrame(t){sctx.clearRect(0,0,W,H);for(const p of stars){p.y-=p.v;if(p.y<0){p.y=H;p.x=Math.random()*W}const a=p.a*(.55+.45*Math.sin(t*.001+p.phase));sctx.beginPath();sctx.fillStyle=`rgba(255,225,245,${a})`;sctx.arc(p.x,p.y,p.r,0,Math.PI*2);sctx.fill()}requestAnimationFrame(skyFrame)}
+addEventListener('resize',resize);resize();requestAnimationFrame(skyFrame);
+</script>
+</body>
+</html>
