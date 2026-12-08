@@ -387,6 +387,193 @@ p{
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01s!important}
 }
+
+.mem{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin:14px 0;
+}
+.mc{
+  perspective:600px;
+  height:78px;
+  cursor:pointer;
+}
+.mc div{
+  position:relative;
+  width:100%;
+  height:100%;
+  transition:transform .5s;
+  transform-style:preserve-3d;
+}
+.mc.on div,.mc.ok div{transform:rotateY(180deg)}
+.mc span{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:16px;
+  font-size:1.9rem;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.mc .f{background:linear-gradient(135deg,var(--p1),var(--p2))}
+.mc .b{background:#fff;transform:rotateY(180deg)}
+.mc.ok .b{box-shadow:0 0 0 3px var(--p2),0 0 18px var(--p1)}
+.opts{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin:12px 0;
+}
+.opts .btn{margin:0}
+.opts .btn.pick{
+  background:linear-gradient(135deg,#7ee0a8,#38b878);
+}
+#qreply{
+  min-height:2.4em;
+  font-weight:700;
+  color:var(--p2);
+}
+
+.count{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin:16px 0;
+}
+.count div{
+  padding:12px 4px;
+  border-radius:16px;
+  background:rgba(255,255,255,.7);
+  color:#7a2a55;
+}
+.count b{
+  display:block;
+  font-size:1.5rem;
+  color:var(--p2);
+}
+.count small{font-size:.7rem}
+.frame{
+  background:#fff;
+  padding:10px 10px 14px;
+  border-radius:8px;
+  box-shadow:0 12px 30px rgba(0,0,0,.2);
+  transform:rotate(-2deg);
+  transition:transform .5s;
+}
+.frame:hover{transform:rotate(1deg) scale(1.03)}
+.frame img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  border-radius:4px;
+  display:block;
+  transition:opacity .4s;
+}
+.frame p{
+  margin:10px 0 0;
+  font-family:Pacifico,cursive;
+  color:#7a2a55;
+}
+.nav{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin-top:14px;
+}
+.why{
+  min-height:7.5em;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  margin:12px 0;
+  border-radius:22px;
+  background:rgba(255,255,255,.7);
+  color:#7a2a55;
+  font-size:1.1rem;
+  line-height:1.5;
+  transition:opacity .4s,transform .4s;
+}
+.why.out{
+  opacity:0;
+  transform:translateY(10px) scale(.96);
+}
+
+.fire{
+  font-size:6rem;
+  display:inline-block;
+  filter:drop-shadow(0 0 24px #ff8a2b);
+  animation:flick 1.1s ease-in-out infinite alternate;
+}
+@keyframes flick{
+  from{transform:scale(1) rotate(-3deg)}
+  to{transform:scale(1.15) rotate(3deg)}
+}
+.big{
+  font-size:1.6rem;
+  margin:4px 0 8px;
+}
+.big b{
+  font-family:Pacifico,cursive;
+  font-weight:400;
+  font-size:4rem;
+  color:#ff7a1a;
+}
+.cat{
+  font-size:7rem;
+  cursor:pointer;
+  display:inline-block;
+  user-select:none;
+  transition:transform .2s;
+}
+.cat:hover{transform:scale(1.06)}
+.cat.pet{animation:wig .5s}
+@keyframes wig{
+  25%{transform:rotate(-10deg) scale(1.15)}
+  75%{transform:rotate(10deg) scale(1.15)}
+}
+
+#fz{
+  position:relative;
+  height:300px;
+  margin:10px 0;
+  border-radius:24px;
+  overflow:hidden;
+  background:linear-gradient(#bfe8ff,#e9f7ff 60%,#9fd6f5);
+  touch-action:none;
+}
+.fish{
+  position:absolute;
+  top:-30px;
+  font-size:2rem;
+}
+#fcat{
+  position:absolute;
+  bottom:2px;
+  font-size:3rem;
+  pointer-events:none;
+}
+.inp{
+  width:100%;
+  padding:14px 18px;
+  margin:8px 0;
+  border-radius:999px;
+  border:2px solid var(--p1);
+  font:700 1.1rem Comfortaa,sans-serif;
+  text-align:center;
+  outline:none;
+  color:#7a2a55;
+}
+.inp:focus{border-color:var(--p2)}
+.shake{animation:shake .4s}
+@keyframes shake{
+  25%{transform:translateX(-8px)}
+  75%{transform:translateX(8px)}
+}
 </style>
 </head>
 <body>
@@ -406,7 +593,7 @@ p{
 
 <section class="screen on"><div class="card">
   <h1 id="hello"></h1>
-  <p>Я приготовил для тебя маленький сюрприз. Это займёт всего пару минут.</p>
+  <p>Я приготовил для тебя маленький сюрприз, моя {{ nick }} 🐱 Это займёт всего пару минут.</p>
   <button class="btn" data-next>Начать 💫</button>
 </div></section>
 
@@ -462,13 +649,113 @@ p{
 </div></section>
 
 <section class="screen"><div class="card">
-  <h1>Для тебя 💌</h1>
+  <h1>Найди пару</h1>
+  <p id="mmsg">Ходов: <span id="mv">0</span></p>
+  <div class="mem" id="mem"></div>
+  <button class="btn hide" id="mnext" data-next>Дальше 🎀</button>
+</div></section>
+
+<section class="screen"><div class="card">
+  <h1 id="qh">Чуть-чуть о тебе</h1>
+  <p id="qt"></p>
+  <div class="opts" id="qo"></div>
+  <p id="qreply"></p>
+  <button class="btn hide" id="qnext" data-next>К письму 💌</button>
+</div></section>
+
+<section class="screen"><div class="card">
+  <h1>Погладь кошку 🐾</h1>
+  <div class="cat" id="cat">🐱</div>
+  <div class="bar"><b id="pr"></b></div>
+  <p id="cmsg">Нажимай на кошку</p>
+  <button class="btn hide" id="catnext" data-next>Дальше 🐾</button>
+</div></section>
+
+<section class="screen" data-hook="fish"><div class="card">
+  <h1>Лови рыбок 🐟</h1>
+  <div class="bar"><b id="fbar"></b></div>
+  <div id="fz"><span id="fcat">🐱</span></div>
+  <p id="fmsg">Двигай кошку пальцем. Поймано <span id="fc">0</span> из 8</p>
+</div></section>
+
+{% if start_date %}
+<section class="screen"><div class="card">
+  <h1>Мы вместе уже</h1>
+  <div class="count">
+    <div><b id="cd">0</b><small>дней</small></div>
+    <div><b id="ch">0</b><small>часов</small></div>
+    <div><b id="cm">0</b><small>минут</small></div>
+    <div><b id="cs">0</b><small>секунд</small></div>
+  </div>
+  <p>И каждая секунда для меня важна 💞</p>
+  <button class="btn" data-next>Дальше ✨</button>
+</div></section>
+{% endif %}
+
+{% if photos %}
+<section class="screen"><div class="card">
+  <h1>Наши моменты</h1>
+  <div class="frame">
+    <img id="ph" alt="">
+    <p id="pc"></p>
+  </div>
+  <div class="nav">
+    <button class="btn alt" id="pp">◀</button>
+    <span id="pn"></span>
+    <button class="btn alt" id="pnx">▶</button>
+  </div>
+  <button class="btn" data-next>Дальше 💗</button>
+</div></section>
+{% endif %}
+
+<section class="screen" data-hook="streak"><div class="card">
+  <h1>Наш огонёк</h1>
+  <div class="fire">🔥</div>
+  <div class="big"><b id="sd">0</b> <span id="sw">дней</span></div>
+  <p>в TikTok подряд. Я не хочу, чтобы он гас 💞</p>
+  <button class="btn" data-next>Дальше 🔥</button>
+</div></section>
+
+<section class="screen" data-hook="bday"><div class="card">
+  <h1>До твоего дня рождения</h1>
+  <div class="count" id="bcount">
+    <div><b id="bd">0</b><small>дней</small></div>
+    <div><b id="bh">0</b><small>часов</small></div>
+    <div><b id="bm">0</b><small>минут</small></div>
+    <div><b id="bs">0</b><small>секунд</small></div>
+  </div>
+  <p id="bt"></p>
+  <button class="btn" data-next>Дальше 🎂</button>
+</div></section>
+
+<section class="screen"><div class="card">
+  <h1>Почему ты мне дорога</h1>
+  <p id="rn"></p>
+  <div class="why" id="why"></div>
+  <button class="btn" id="rmore">Ещё причина 💗</button>
+  <button class="btn hide" id="rnext" data-next>К письму 💌</button>
+</div></section>
+
+<section class="screen"><div class="card">
+  <h1>Для тебя, {{ nick }} 💌</h1>
   <div id="env">
     <span class="env" id="envel">💌</span>
     <p>Нажми, чтобы открыть</p>
   </div>
   <div class="letter hide" id="letter"></div>
+  <button class="btn hide" id="secbtn" data-next>Секрет 🔒</button>
   <button class="btn alt hide" id="again">Ещё раз 🔁</button>
+</div></section>
+
+<section class="screen"><div class="card">
+  <h1>Секрет 🔒</h1>
+  <div id="lock">
+    <p>Чтобы открыть, введи дату своего дня рождения</p>
+    <input class="inp" id="pw" inputmode="numeric" autocomplete="off" placeholder="ДД.ММ.ГГГГ">
+    <button class="btn" id="pwgo">Открыть 🔑</button>
+    <p id="pwerr"></p>
+  </div>
+  <div class="letter hide" id="sec"></div>
 </div></section>
 
 <script>
@@ -487,6 +774,8 @@ function go(n){
   scr.forEach((s, i) => s.classList.toggle('on', i === n));
   dots.forEach((d, i) => d.classList.toggle('on', i === n));
   if (n === 3) startGame();
+  const h = scr[n].dataset.hook;
+  if (h && window.HOOKS && HOOKS[h]) HOOKS[h]();
 }
 go(0);
 
@@ -711,7 +1000,7 @@ function spawn(){
       clearInterval(timer);
       f.innerHTML = '';
       $('#smsg').textContent = 'Ура, ты справилась! 🎉';
-      setTimeout(() => go(5), 1100);
+      setTimeout(() => go(cur + 1), 1100);
     }
   };
   s.onanimationend = () => s.remove();
@@ -754,7 +1043,344 @@ $('#sea').onclick = e => {
   }
 };
 
-/* ---------- экран 7: письмо ---------- */
+/* ---------- экран 7: найди пару ---------- */
+(function(){
+  const box = $('#mem');
+  const deck = [...'💖🌸🦋⭐', ...'💖🌸🦋⭐'].sort(() => Math.random() - .5);
+  let open = [], lock = false, pairs = 0, moves = 0;
+  deck.forEach(em => {
+    const c = document.createElement('div');
+    c.className = 'mc';
+    c.innerHTML = '<div><span class="f">❔</span><span class="b">' + em + '</span></div>';
+    c.onclick = e => {
+      if (lock || c.classList.contains('on') || c.classList.contains('ok')) return;
+      c.classList.add('on');
+      chime(600 + open.length * 120);
+      open.push({c, em});
+      if (open.length < 2) return;
+      moves++;
+      $('#mv').textContent = moves;
+      const [a, b] = open;
+      open = [];
+      if (a.em === b.em){
+        a.c.className = b.c.className = 'mc ok';
+        burst(e.clientX, e.clientY, 12);
+        chime(988);
+        if (++pairs === 4){
+          $('#mmsg').textContent = 'Все пары найдены за ' + moves + ' ходов 🎉';
+          $('#mnext').classList.remove('hide');
+        }
+      }else{
+        lock = true;
+        setTimeout(() => {
+          a.c.classList.remove('on');
+          b.c.classList.remove('on');
+          lock = false;
+        }, 800);
+      }
+    };
+    box.appendChild(c);
+  });
+})();
+
+/* ---------- экран 8: викторина ---------- */
+(function(){
+  const Q = {{ quiz|tojson }};
+  let i = 0;
+  function show(){
+    if (i >= Q.length){
+      $('#qt').textContent = 'Спасибо, что поделилась 💞';
+      $('#qo').innerHTML = '';
+      $('#qreply').textContent = '';
+      $('#qnext').classList.remove('hide');
+      return;
+    }
+    $('#qt').textContent = Q[i].q;
+    $('#qreply').textContent = '';
+    const o = $('#qo');
+    o.innerHTML = '';
+    Q[i].a.forEach(t => {
+      const b = document.createElement('button');
+      b.className = 'btn alt';
+      b.textContent = t;
+      b.onclick = e => {
+        b.classList.add('pick');
+        chime(700);
+        burst(e.clientX, e.clientY, 8);
+        $('#qreply').textContent = Q[i].r;
+        o.querySelectorAll('button').forEach(x => x.disabled = true);
+        i++;
+        setTimeout(show, 1400);
+      };
+      o.appendChild(b);
+    });
+  }
+  show();
+})();
+
+/* ---------- счётчик «мы вместе» ---------- */
+(function(){
+  const START = {{ start_date|tojson }};
+  if (!START || !$('#cd')) return;
+  const t0 = new Date(START + 'T00:00:00');
+  function tick(){
+    let d = Math.max(0, Math.floor((Date.now() - t0) / 1000));
+    $('#cd').textContent = Math.floor(d / 86400);
+    $('#ch').textContent = Math.floor(d % 86400 / 3600);
+    $('#cm').textContent = Math.floor(d % 3600 / 60);
+    $('#cs').textContent = d % 60;
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+/* ---------- слайд-шоу ---------- */
+(function(){
+  const P = {{ photos|tojson }};
+  if (!P.length || !$('#ph')) return;
+  let i = 0, auto = null;
+  function show(k){
+    i = (k + P.length) % P.length;
+    const img = $('#ph');
+    img.style.opacity = 0;
+    setTimeout(() => {
+      img.src = P[i].src;
+      img.style.opacity = 1;
+      $('#pc').textContent = P[i].cap;
+      $('#pn').textContent = (i + 1) + ' / ' + P.length;
+    }, 250);
+  }
+  function restart(){
+    clearInterval(auto);
+    auto = setInterval(() => show(i + 1), 4500);
+  }
+  $('#pp').onclick = () => { chime(500); show(i - 1); restart(); };
+  $('#pnx').onclick = () => { chime(600); show(i + 1); restart(); };
+  show(0);
+  restart();
+})();
+
+/* ---------- погладь кошку ---------- */
+(function(){
+  const cat = $('#cat');
+  if (!cat) return;
+  const M = ['Мур…', 'Мяу 💕', 'Ещё-ещё!', 'Мррр 😻', 'Я твоя кошка 🐾'];
+  let n = 0;
+  function purr(){
+    chime(180, .1);
+    setTimeout(() => chime(220, .08), 120);
+    setTimeout(() => chime(180, .08), 240);
+  }
+  cat.onclick = e => {
+    if (n >= 5) return;
+    n++;
+    purr();
+    cat.classList.remove('pet');
+    void cat.offsetWidth;
+    cat.classList.add('pet');
+    burst(e.clientX, e.clientY, 10);
+    $('#cmsg').textContent = M[n - 1];
+    $('#pr').style.width = n * 20 + '%';
+    if (n >= 5){
+      cat.textContent = '😻';
+      $('#cmsg').textContent = 'Кошка довольна и мурчит 😻';
+      $('#catnext').classList.remove('hide');
+    }
+  };
+})();
+
+/* ---------- огонёк TikTok ---------- */
+(function(){
+  const base = {{ streak_days|tojson }};
+  const on = new Date({{ streak_on|tojson }} + 'T00:00:00');
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  const target = base + Math.max(0, Math.round((now - on) / 864e5));
+  function plural(n){
+    const a = n % 100, b = n % 10;
+    if (a > 10 && a < 20) return 'дней';
+    if (b === 1) return 'день';
+    if (b > 1 && b < 5) return 'дня';
+    return 'дней';
+  }
+  let done = false;
+  window.HOOKS = window.HOOKS || {};
+  HOOKS.streak = () => {
+    if (done) return;
+    done = true;
+    let v = 0;
+    const t = setInterval(() => {
+      v = Math.min(target, v + Math.ceil(target / 30));
+      $('#sd').textContent = v;
+      $('#sw').textContent = plural(v);
+      chime(400 + v * 8, .05);
+      if (v >= target) clearInterval(t);
+    }, 50);
+  };
+})();
+
+/* ---------- лови рыбок ---------- */
+(function(){
+  const f = $('#fz');
+  if (!f) return;
+  const cat = $('#fcat');
+  let cx = 0, fish = [], got = 0, raf = 0, spawnAt = 0, running = false;
+  function move(e){
+    const r = f.getBoundingClientRect();
+    cx = Math.max(24, Math.min(r.width - 24, e.clientX - r.left));
+    cat.style.left = (cx - 24) + 'px';
+  }
+  f.addEventListener('pointermove', move);
+  f.addEventListener('pointerdown', move);
+  function loop(t){
+    if (!running) return;
+    const W = f.clientWidth, H = f.clientHeight;
+    if (t > spawnAt){
+      spawnAt = t + 650 + Math.random() * 400;
+      const el = document.createElement('span');
+      el.className = 'fish';
+      el.textContent = Math.random() < .2 ? '🐠' : '🐟';
+      const x = 20 + Math.random() * (W - 40);
+      el.style.left = (x - 16) + 'px';
+      f.appendChild(el);
+      fish.push({el, x, y: -30, v: 1.8 + Math.random() * 1.6});
+    }
+    fish = fish.filter(o => {
+      o.y += o.v;
+      o.el.style.top = o.y + 'px';
+      if (o.y > H - 52 && o.y < H - 8 && Math.abs(o.x - cx) < 38){
+        const r = o.el.getBoundingClientRect();
+        got++;
+        chime(500 + got * 80);
+        burst(r.left + 16, r.top, 8);
+        o.el.remove();
+        $('#fc').textContent = got;
+        $('#fbar').style.width = got * 12.5 + '%';
+        if (got >= 8){
+          running = false;
+          $('#fmsg').textContent = 'Кошка сытая и довольная 😻';
+          cat.textContent = '😻';
+          setTimeout(() => go(cur + 1), 1300);
+        }
+        return false;
+      }
+      if (o.y > H){
+        o.el.remove();
+        return false;
+      }
+      return true;
+    });
+    raf = requestAnimationFrame(loop);
+  }
+  window.HOOKS = window.HOOKS || {};
+  HOOKS.fish = () => {
+    if (running || got >= 8) return;
+    cx = f.clientWidth / 2;
+    cat.style.left = (cx - 24) + 'px';
+    running = true;
+    raf = requestAnimationFrame(loop);
+  };
+})();
+
+/* ---------- обратный отсчёт до дня рождения ---------- */
+(function(){
+  const Y = {{ bday_year|tojson }}, M = {{ bday_month|tojson }}, D = {{ bday_day|tojson }};
+  if (!$('#bd')) return;
+  let timer = null;
+  function tick(){
+    const now = new Date();
+    const mid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let t = new Date(now.getFullYear(), M - 1, D);
+    if (t < mid) t = new Date(now.getFullYear() + 1, M - 1, D);
+    if (now.getMonth() === M - 1 && now.getDate() === D){
+      $('#bcount').classList.add('hide');
+      $('#bt').textContent = 'С днём рождения, ' + NAME + '! 🎂🎉';
+      return;
+    }
+    const s = Math.max(0, Math.floor((t - now) / 1000));
+    $('#bd').textContent = Math.floor(s / 86400);
+    $('#bh').textContent = Math.floor(s % 86400 / 3600);
+    $('#bm').textContent = Math.floor(s % 3600 / 60);
+    $('#bs').textContent = s % 60;
+    $('#bt').textContent = 'Тебе исполнится ' + (t.getFullYear() - Y) + ' 🎂';
+  }
+  window.HOOKS = window.HOOKS || {};
+  HOOKS.bday = () => {
+    tick();
+    clearInterval(timer);
+    timer = setInterval(tick, 1000);
+  };
+})();
+
+/* ---------- секрет ---------- */
+(function(){
+  const inp = $('#pw');
+  if (!inp) return;
+  async function open(){
+    try{
+      const r = await fetch('/secret', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({pw: inp.value}),
+      });
+      const d = await r.json();
+      if (!d.ok){
+        $('#pwerr').textContent = 'Не подходит, попробуй ещё 🙈';
+        inp.classList.remove('shake');
+        void inp.offsetWidth;
+        inp.classList.add('shake');
+        return;
+      }
+      $('#lock').classList.add('hide');
+      const L = $('#sec');
+      L.classList.remove('hide');
+      chime(880);
+      for (let k = 0; k < 8; k++){
+        setTimeout(() => burst(innerWidth * Math.random(), innerHeight * .5 * Math.random() + 40, 16), k * 260);
+      }
+      let i = 0;
+      (function t(){
+        L.textContent = d.text.slice(0, ++i);
+        if (i < d.text.length) setTimeout(t, 45);
+        else L.classList.add('done');
+      })();
+    }catch(e){
+      $('#pwerr').textContent = 'Нет связи, попробуй ещё раз';
+    }
+  }
+  $('#pwgo').onclick = open;
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
+})();
+
+/* ---------- причины ---------- */
+(function(){
+  const R = {{ reasons|tojson }};
+  let i = 0;
+  function show(){
+    const w = $('#why');
+    w.classList.add('out');
+    setTimeout(() => {
+      w.textContent = R[i];
+      w.classList.remove('out');
+      $('#rn').textContent = 'Причина ' + (i + 1) + ' из ' + R.length;
+    }, 300);
+  }
+  show();
+  $('#rmore').onclick = e => {
+    chime(500 + i * 60);
+    burst(e.clientX, e.clientY, 10);
+    if (i < R.length - 1){
+      i++;
+      show();
+    }
+    if (i >= R.length - 1){
+      $('#rmore').classList.add('hide');
+      $('#rnext').classList.remove('hide');
+    }
+  };
+})();
+
+/* ---------- письмо ---------- */
 $('#envel').onclick = () => {
   $('#env').classList.add('hide');
   const L = $('#letter');
@@ -772,6 +1398,7 @@ $('#envel').onclick = () => {
     else{
       L.classList.add('done');
       $('#again').classList.remove('hide');
+      $('#secbtn').classList.remove('hide');
     }
   })();
 };
