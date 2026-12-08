@@ -1,106 +1,146 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070611"><title>ECLIPSE — a little universe for you</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For You 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
-:root{--pink:#ff9dcc;--lilac:#b9a5ff;--gold:#ffe2b5;--white:#fff8ff;--muted:#b7aec8}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070611;color:var(--white);font-family:'DM Sans',sans-serif}
-#scene{position:fixed;inset:0;z-index:0}#scene canvas{display:block}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,transparent 35%,#020109 100%)}
-.grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-.aurora{position:fixed;inset:-30%;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 20% 30%,#6737a044,transparent 45%),radial-gradient(ellipse at 80% 65%,#bd4c9140,transparent 42%),radial-gradient(ellipse at 50% 90%,#3b54a333,transparent 45%);filter:blur(55px);animation:aurora 16s ease-in-out infinite alternate}
-@keyframes aurora{to{transform:translate(4%,3%) rotate(7deg) scale(1.15)}}
-.top{position:fixed;z-index:10;top:0;left:0;right:0;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;color:#d7cce5;font-size:10px;letter-spacing:.25em;text-transform:uppercase}
-.brand{display:flex;align-items:center;gap:10px}.brand b{font-size:17px;color:var(--pink);text-shadow:0 0 20px var(--pink)}
-.progress{position:fixed;z-index:11;top:0;left:0;height:2px;width:100%;background:#ffffff15}.progress i{display:block;height:100%;width:10%;background:linear-gradient(90deg,var(--pink),var(--lilac),var(--gold));box-shadow:0 0 15px var(--pink);transition:width .8s}
-main{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:70px 20px 55px}
-.panel{width:min(700px,100%);text-align:center;position:absolute;opacity:0;visibility:hidden;transform:translateY(24px) scale(.98);transition:opacity .85s,transform .85s,visibility .85s;pointer-events:none}
-.panel.active{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-.kicker{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--pink);margin-bottom:22px}
-h1,h2{font-family:'Playfair Display',serif;font-weight:400;letter-spacing:-.035em;margin:0}h1{font-size:clamp(48px,9vw,92px);line-height:.98}h2{font-size:clamp(35px,7vw,62px);line-height:1.04}em{font-weight:400;color:var(--pink)}
-.copy{max-width:510px;margin:22px auto 0;color:var(--muted);font-size:14px;line-height:1.95;font-weight:300}
-.btn{margin-top:30px;border:1px solid #ffffff3b;border-radius:50px;padding:15px 25px;color:white;background:linear-gradient(120deg,#ffffff20,#ffffff08);font:500 12px 'DM Sans';letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(18px);box-shadow:0 12px 45px #0004,inset 0 1px #ffffff20;transition:.3s}
-.btn:hover{transform:translateY(-3px);border-color:#ffacd6aa;box-shadow:0 12px 45px #ff8dc52b}.btn:active{transform:scale(.97)}
-.glass{width:min(560px,100%);margin:auto;padding:clamp(25px,5vw,45px);border:1px solid #ffffff28;border-radius:28px;background:linear-gradient(145deg,#ffffff18,#ffffff06);backdrop-filter:blur(24px);box-shadow:0 30px 100px #0005,inset 0 1px #ffffff1c}
-.envelope{width:190px;height:130px;margin:0 auto 38px;position:relative;filter:drop-shadow(0 20px 35px #d977ba66);animation:float 4s ease-in-out infinite;cursor:pointer}
-.envbody{position:absolute;inset:0;border-radius:9px;background:linear-gradient(145deg,#d99ac9,#7768bd);overflow:hidden}
-.envbody:before,.envbody:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid;z-index:2}
-.envbody:before{left:0;border-width:0 95px 78px 0;border-color:transparent transparent #b77bb8 transparent}
-.envbody:after{right:0;border-width:0 0 78px 95px;border-color:transparent transparent #9c82cc transparent}
-.flap{position:absolute;inset:0 0 auto;height:80px;background:linear-gradient(145deg,#f4c5e2,#a99be0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:4}
-.seal{position:absolute;z-index:5;top:49px;left:calc(50% - 18px);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#ffe6f3;color:#bb6196;box-shadow:0 0 24px #ffacd8;font-size:18px}
-.paper{position:absolute;z-index:1;left:12px;right:12px;bottom:8px;height:105px;border-radius:5px;background:#fff8f5;transition:transform 1s .2s;display:grid;place-items:center;color:#9a6894;font:italic 19px 'Playfair Display'}
-.envelope.open .flap{transform:rotateX(180deg)}.envelope.open .paper{transform:translateY(-75px)}
-.heart-wrap{height:210px;display:grid;place-items:center;position:relative;margin:0 auto 10px}
-.heart{font-size:105px;filter:drop-shadow(0 0 25px #ff70b8);animation:beat 1.8s infinite}
-.ring{position:absolute;width:180px;height:180px;border:1px solid #ffadd766;border-radius:50%;animation:spin 13s linear infinite}.ring:after{content:'✦';position:absolute;top:8px;left:25px;color:#ffe7b8;text-shadow:0 0 16px white}
-.ring.r2{width:220px;height:125px;border-color:#bcaaff77;transform:rotate(45deg);animation-direction:reverse}
-@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.13)}30%{transform:scale(1)}45%{transform:scale(1.07)}}@keyframes spin{to{rotate:360deg}}@keyframes float{50%{transform:translateY(-12px) rotate(-2deg)}}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:25px auto 0;max-width:460px}
-.choice{padding:17px 12px;border:1px solid #ffffff26;border-radius:16px;background:#ffffff0b;color:#fff;font:13px 'DM Sans';cursor:pointer;transition:.25s}.choice:hover,.choice.selected{background:#ff9dcc20;border-color:#ff9dccaa;transform:translateY(-3px)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px auto 0;max-width:550px}
-.memory{min-height:125px;padding:15px 9px;border:1px solid #ffffff24;border-radius:18px;background:linear-gradient(145deg,#ffffff16,#ffffff05);color:#fff;cursor:pointer;transition:.3s}.memory:hover{transform:translateY(-7px) rotate(-1deg);border-color:#ff9dcc88}.memory b{display:block;font-size:29px;margin-bottom:12px}.memory span{font-size:11px;color:#d2c6de;line-height:1.5}
-#game{width:min(500px,100%);height:260px;margin:25px auto 0;position:relative;border:1px solid #ffffff25;border-radius:22px;background:radial-gradient(ellipse,#b99aff19,transparent 70%),#ffffff06;overflow:hidden}
-.star{position:absolute;border:0;background:transparent;color:#ffe6b5;font-size:25px;text-shadow:0 0 17px #ffe6b5;cursor:pointer;transform:translate(-50%,-50%);transition:.25s;animation:twinkle 1.8s infinite alternate}.star.hit{opacity:0;transform:translate(-50%,-50%) scale(2);pointer-events:none}
-@keyframes twinkle{to{filter:brightness(1.8);text-shadow:0 0 30px #ffe6b5}}
-.letter{max-width:540px;margin:25px auto 0;padding:32px 27px;border:1px solid #ffcae044;border-radius:22px;background:linear-gradient(140deg,#ffffff15,#ffffff05);font:clamp(17px,3vw,21px)/1.9 'Playfair Display';color:#f8eaf4;min-height:180px;white-space:pre-wrap}
-.signature{margin-top:18px;color:var(--pink);font:italic 23px 'Playfair Display'}
-#toast{position:fixed;z-index:30;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;padding:12px 19px;border:1px solid #ffffff30;border-radius:30px;background:#171226;color:white;font-size:12px;transition:.3s;pointer-events:none;white-space:nowrap}#toast.show{opacity:1;transform:translate(-50%,0)}
-.sound{position:fixed;right:24px;bottom:22px;z-index:15;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff10;color:white;cursor:pointer;backdrop-filter:blur(12px)}
-@media(max-width:520px){.top{padding:18px}.copy{font-size:13px}.cards{gap:7px}.memory{min-height:112px;padding:10px 5px}.memory span{font-size:10px}.choices{gap:8px}.choice{font-size:12px;padding:14px 8px}#game{height:230px}.sound{right:15px;bottom:15px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+:root{--p1:#ff9ac1;--p2:#ff5e9c;--p3:#ffe0ee;--ink:#7a2a55}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden}
+body{font-family:Comfortaa,system-ui,sans-serif;color:var(--ink);
+background:linear-gradient(135deg,#ffd6e8,#e9d4ff,#ffe3d3,#ffd6e8);background-size:400% 400%;animation:bg 14s ease infinite}
+@keyframes bg{50%{background-position:100% 50%}}
+.fx{position:fixed;pointer-events:none;z-index:1;will-change:transform}
+.rise{animation:rise linear forwards}
+@keyframes rise{from{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.8}to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.burst{animation:burst 1.1s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;
+opacity:0;visibility:hidden;transform:scale(.92) translateY(20px);transition:.7s cubic-bezier(.2,.8,.2,1);z-index:2}
+.screen.on{opacity:1;visibility:visible;transform:none}
+.card{width:min(440px,100%);padding:34px 26px;text-align:center;border-radius:32px;
+background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 60px rgba(255,94,156,.25)}
+h1{font-family:Pacifico,cursive;font-weight:400;font-size:2.1rem;margin:0 0 12px;color:var(--p2)}
+p{line-height:1.6;margin:8px 0 20px}
+.btn{font:700 1rem Comfortaa,sans-serif;border:0;cursor:pointer;color:#fff;padding:14px 28px;margin:6px;border-radius:999px;
+background:linear-gradient(135deg,var(--p1),var(--p2));box-shadow:0 8px 20px rgba(255,94,156,.4);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.04)}.btn:active{transform:scale(.96)}
+.btn.alt{background:#fff;color:var(--p2);box-shadow:0 6px 16px rgba(255,94,156,.2)}
+.hide{display:none!important}
+.dots{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,94,156,.3);transition:.4s}
+.dots i.on{background:var(--p2);width:26px;border-radius:9px}
+.heart{width:150px;height:150px;cursor:pointer;animation:beat 1.2s infinite;filter:drop-shadow(0 10px 18px rgba(255,60,120,.45));user-select:none}
+.heart.pop{animation:pop .5s}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+@keyframes pop{50%{transform:scale(1.45) rotate(-6deg)}}
+#field{position:relative;height:300px;margin:10px 0;border-radius:24px;overflow:hidden;background:rgba(255,255,255,.35);touch-action:manipulation}
+.star{position:absolute;top:-50px;font-size:2.3rem;cursor:pointer;user-select:none;animation:fall linear forwards}
+@keyframes fall{to{top:320px}}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.7);overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p1),var(--p2));transition:width .4s}
+.env{font-size:5rem;cursor:pointer;display:inline-block;animation:wob 1.6s infinite}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.1)}}
+.letter{white-space:pre-wrap;text-align:left;font-size:1.05rem;line-height:1.7;min-height:7em}
+.letter:after{content:"|";animation:bl 1s infinite}.letter.done:after{content:""}
+@keyframes bl{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style>
 </head>
 <body>
-<div id="scene"></div><div class="aurora"></div><div class="grain"></div>
-<div class="progress"><i id="bar"></i></div>
-<header class="top"><div class="brand"><b>✦</b> ECLIPSE / PRIVATE UNIVERSE</div><div id="count">01 / 10</div></header>
-<main>
-<section class="panel active" id="p0"><div class="kicker">A universe made for one person</div><h1>Somewhere<br>in the <em>stars</em></h1><p class="copy">Среди бесконечного космоса есть маленькая история. И сегодня я хочу показать её тебе.</p><button class="btn" onclick="next()">ВОЙТИ В МОЙ МИР ✦</button></section>
-<section class="panel" id="p1"><div class="kicker">chapter 01 · a little surprise</div><div class="envelope" id="env" onclick="openEnvelope()"><div class="envbody"></div><div class="paper">для тебя ✧</div><div class="flap"></div><div class="seal">♥</div></div><h2>Я приготовил<br><em>кое-что особенное</em></h2><p class="copy">Это не просто ссылка. Я собрал здесь несколько маленьких моментов — специально для тебя.</p><button class="btn" onclick="openEnvelope()">ОТКРЫТЬ ПИСЬМО</button></section>
-<section class="panel" id="p2"><div class="kicker">chapter 02 · one question</div><div class="glass"><h2>Какой сегодня<br><em>твой вайб?</em></h2><p class="copy">Выбери настроение. Здесь нет неправильного ответа.</p><div class="choices"><button class="choice" onclick="pick(this,'Тогда добавим немного магии ✨')">✨ Магический</button><button class="choice" onclick="pick(this,'Уютный вечер — прекрасный выбор 🌙')">🌙 Уютный</button><button class="choice" onclick="pick(this,'Пусть сегодня будет побольше улыбок ☺️')">☺️ Весёлый</button><button class="choice" onclick="pick(this,'Для тебя найдётся целая галактика 💫')">💫 Космический</button></div><button class="btn" id="pickNext" style="opacity:.35" disabled onclick="next()">ПРОДОЛЖИТЬ →</button></div></section>
-<section class="panel" id="p3"><div class="kicker">chapter 03 · a small truth</div><div class="heart-wrap"><div class="ring"></div><div class="ring r2"></div><div class="heart">♥</div></div><h2>Некоторые люди<br>делают мир <em>светлее</em></h2><p class="copy">И самое удивительное — им даже не нужно стараться. Иногда достаточно просто быть собой.</p><button class="btn" onclick="next()">Я СЛУШАЮ ✦</button></section>
-<section class="panel" id="p4"><div class="kicker">chapter 04 · little things</div><h2>Три вещи,<br>которые <em>я ценю</em></h2><p class="copy">Нажми на каждую карточку. Внутри спрятано кое-что.</p><div class="cards"><button class="memory" onclick="toast('Твои сообщения делают день приятнее 💌')"><b>💌</b><span>Твои сообщения</span></button><button class="memory" onclick="toast('С тобой даже обычные темы становятся интересными ☁️')"><b>☁️</b><span>Наши разговоры</span></button><button class="memory" onclick="toast('Мне нравится, что можно быть собой 🌙')"><b>🌙</b><span>Твоя искренность</span></button></div><button class="btn" onclick="next()">ДАЛЬШЕ →</button></section>
-<section class="panel" id="p5"><div class="kicker">chapter 05 · catch the stars</div><h2>Собери своё<br><em>созвездие</em></h2><p class="copy">Коснись пяти звёздочек, чтобы зажечь созвездие.</p><div id="game"></div><p class="copy" id="score">0 / 5 звёзд</p><button class="btn" id="gameNext" disabled style="opacity:.35" onclick="next()">СОЗВЕЗДИЕ ГОТОВО →</button></section>
-<section class="panel" id="p6"><div class="kicker">chapter 06 · closer</div><div class="glass"><h2>Знаешь,<br>что мне <em>нравится?</em></h2><p class="copy">То, что с тобой не нужно придумывать особенный повод для разговора. Можно просто написать что-нибудь случайное — и уже становится чуть теплее.</p><p class="copy">Наверное, именно такие простые вещи и оказываются самыми ценными.</p><button class="btn" onclick="next()">ЕЩЁ ОДНА ГЛАВА ✧</button></div></section>
-<section class="panel" id="p7"><div class="kicker">chapter 07 · a heart in the universe</div><div class="heart-wrap"><div class="ring"></div><div class="ring r2"></div><div class="heart">♡</div></div><h2>Маленькая история.<br><em>Большое тепло.</em></h2><p class="copy">Я хотел сделать для тебя что-то, что не похоже на обычное сообщение. Надеюсь, у меня получилось.</p><button class="btn" onclick="next()">ПОСЛЕДНЕЕ ПИСЬМО →</button></section>
-<section class="panel" id="p8"><div class="kicker">chapter 08 · words from me</div><h2>То, что я<br><em>хотел сказать</em></h2><div class="letter" id="typed"></div><div class="signature" id="sign" style="opacity:0">С теплом. ❤️</div><button class="btn" id="letterNext" style="opacity:0" onclick="next()">ПОСЛЕДНИЙ ШАГ ✦</button></section>
-<section class="panel" id="p9"><div class="kicker">chapter 09 · end credits</div><div class="heart-wrap"><div class="ring"></div><div class="ring r2"></div><div class="heart">♥</div></div><h1><em>Ты — чудо.</em></h1><p class="copy">Спасибо, что ты есть. Пусть впереди у тебя будет много счастливых дней, неожиданных приятностей и причин улыбаться. А эта маленькая вселенная всегда будет напоминать об одном: ты особенная.</p><button class="btn" onclick="burst()">ЗАЖЕЧЬ ВСЕЛЕННУЮ ✨</button><br><button class="btn" onclick="restart()" style="margin-top:12px">ПРОЙТИ ЕЩЁ РАЗ ↻</button></section>
-</main>
-<button class="sound" onclick="toggleSound()" title="Звук включить/выключить">♫</button><div id="toast"></div>
-<script>
-/* ПЕРСОНАЛЬНОЕ ПОСЛАНИЕ — МЕНЯЙ ТОЛЬКО ЗДЕСЬ */
-const MESSAGE="Спасибо, что появилась в моей жизни. Мне очень нравится наше общение, твой характер и то, как даже обычные моменты становятся особенными. Я рад, что мы познакомились. Этот маленький мир я создал специально для тебя — чтобы подарить тебе улыбку. ❤️";
-const SIGNATURE="От меня — тебе. ❤️";
-/* =========================================== */
-let page=0,starsCaught=0,typed=false,audioOn=false,audioCtx=null;
-const panels=[...document.querySelectorAll('.panel')];
-function show(n){panels[page].classList.remove('active');page=n;panels[page].classList.add('active');document.getElementById('bar').style.width=((n+1)*10)+'%';document.getElementById('count').textContent=String(n+1).padStart(2,'0')+' / 10';if(n===5)initGame();if(n===8)typeMessage();if(n===9)burst();playTone(440,.07)}
-function next(){if(page<9)show(page+1)}
-function openEnvelope(){const e=document.getElementById('env');if(e.classList.contains('open'))return;e.classList.add('open');playTone(660,.12);setTimeout(next,1150)}
-function pick(el,msg){document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');const b=document.getElementById('pickNext');b.disabled=false;b.style.opacity=1;toast(msg);playTone(520,.08)}
-function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
-function initGame(){if(document.getElementById('game').dataset.ready)return;document.getElementById('game').dataset.ready='1';const box=document.getElementById('game');for(let i=0;i<5;i++){const b=document.createElement('button');b.className='star';b.textContent='✦';b.style.left=(10+Math.random()*80)+'%';b.style.top=(12+Math.random()*76)+'%';b.style.animationDelay=(Math.random()*2)+'s';b.onclick=()=>{if(b.classList.contains('hit'))return;b.classList.add('hit');starsCaught++;document.getElementById('score').textContent=starsCaught+' / 5 звёзд';playTone(700+starsCaught*80,.1);if(starsCaught===5){document.getElementById('gameNext').disabled=false;document.getElementById('gameNext').style.opacity=1;toast('Созвездие зажглось! ✨')}};box.appendChild(b)}}
-function typeMessage(){if(typed)return;typed=true;const el=document.getElementById('typed');let i=0;function step(){if(i<MESSAGE.length){el.textContent+=MESSAGE[i++];setTimeout(step,26)}else{document.getElementById('sign').textContent=SIGNATURE;document.getElementById('sign').style.opacity=1;document.getElementById('letterNext').style.opacity=1}}step()}
-function restart(){starsCaught=0;typed=false;document.getElementById('typed').textContent='';document.getElementById('sign').style.opacity=0;document.getElementById('letterNext').style.opacity=0;document.getElementById('game').innerHTML='';delete document.getElementById('game').dataset.ready;document.getElementById('score').textContent='0 / 5 звёзд';document.getElementById('gameNext').disabled=true;document.getElementById('gameNext').style.opacity=.35;document.getElementById('env').classList.remove('open');document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));document.getElementById('pickNext').disabled=true;document.getElementById('pickNext').style.opacity=.35;panels[page].classList.remove('active');page=0;panels[0].classList.add('active');document.getElementById('bar').style.width='10%';document.getElementById('count').textContent='01 / 10'}
-function playTone(freq,dur){if(!audioOn||!audioCtx)return;try{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur+.03)}catch(e){}}
-function toggleSound(){audioOn=!audioOn;if(audioOn){audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();playTone(620,.15);toast('Звук включён ♫')}else toast('Звук выключен')}
-function burst(){if(!window.THREE||!scene)return;const count=450,geo=new THREE.BufferGeometry(),pos=new Float32Array(count*3),vel=[];for(let i=0;i<count;i++){pos[i*3]=(Math.random()-.5)*.4;pos[i*3+1]=(Math.random()-.5)*.4;pos[i*3+2]=(Math.random()-.5)*.4;vel.push([(Math.random()-.5)*.11,Math.random()*.13+.02,(Math.random()-.5)*.08])}geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const mat=new THREE.PointsMaterial({color:0xffacd8,size:.045,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false}),p=new THREE.Points(geo,mat);scene.add(p);let t=0;function tick(){t++;const a=geo.attributes.position;for(let i=0;i<count;i++){a.array[i*3]+=vel[i][0];a.array[i*3+1]+=vel[i][1];a.array[i*3+2]+=vel[i][2]}a.needsUpdate=true;mat.opacity=Math.max(0,1-t/100);if(t<100)requestAnimationFrame(tick);else{scene.remove(p);geo.dispose();mat.dispose()}}tick()}
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
 
-/* Three.js: layered starfields, nebula dust, interactive camera and a heart made of particles */
-const loader=document.createElement('script');loader.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';loader.onload=init3D;loader.onerror=()=>{document.getElementById('scene').style.background='radial-gradient(ellipse at 50% 40%,#41245d,#100d24 55%,#070611)'};document.head.appendChild(loader);
-let scene,camera,renderer,heartCloud,starsFar,starsNear,nebula,mouse={x:0,y:0},clock;
-function init3D(){
- scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x080713,.035);camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);camera.position.z=9;
- renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;document.getElementById('scene').appendChild(renderer.domElement);clock=new THREE.Clock();
- function cloud(n,range,size,color){const g=new THREE.BufferGeometry(),a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=(Math.random()-.5)*range;a[i*3+1]=(Math.random()-.5)*range;a[i*3+2]=(Math.random()-.5)*range}g.setAttribute('position',new THREE.BufferAttribute(a,3));return new THREE.Points(g,new THREE.PointsMaterial({color,size,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}))}
- starsFar=cloud(1800,55,.012,0xb6a7ff);starsNear=cloud(450,32,.027,0xffc3e3);nebula=cloud(1100,18,.035,0x9c6dff);scene.add(starsFar,starsNear,nebula);
- const n=5200,arr=new Float32Array(n*3),col=new Float32Array(n*3);for(let i=0;i<n;i++){const t=Math.random()*Math.PI*2,fill=Math.sqrt(Math.random()),x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);arr[i*3]=x*.105*fill+(Math.random()-.5)*.025;arr[i*3+1]=y*.105*fill+(Math.random()-.5)*.025;arr[i*3+2]=(Math.random()-.5)*.65;const c=new THREE.Color().setHSL(.88+Math.random()*.07,.75,.58+Math.random()*.25);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
- const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.BufferAttribute(arr,3));hg.setAttribute('color',new THREE.BufferAttribute(col,3));heartCloud=new THREE.Points(hg,new THREE.PointsMaterial({size:.018,vertexColors:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));heartCloud.position.set(0,-.2,-1);scene.add(heartCloud);
- addEventListener('pointermove',e=>{mouse.x=(e.clientX/innerWidth-.5)*2;mouse.y=(e.clientY/innerHeight-.5)*2});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
- function frame(){requestAnimationFrame(frame);const t=clock.getElapsedTime();starsFar.rotation.y=t*.003;starsNear.rotation.y=-t*.009;nebula.rotation.z=t*.012;nebula.rotation.y=t*.008;camera.position.x+=(mouse.x*.35-camera.position.x)*.025;camera.position.y+=(-mouse.y*.25-camera.position.y)*.025;camera.lookAt(0,0,0);const target=[3,7,9].includes(page)?1:0;heartCloud.material.opacity+=(target-heartCloud.material.opacity)*.025;heartCloud.rotation.y=Math.sin(t*.4)*.15+t*.08;heartCloud.rotation.z=Math.sin(t*.3)*.04;heartCloud.scale.setScalar(1+Math.sin(t*2)*.025);renderer.render(scene,camera)}frame();
-}
+<section class="screen on"><div class="card">
+  <h1>Привет, {{ name }} ✨</h1>
+  <p>Я приготовил для тебя маленький сюрприз. Это займёт всего минутку.</p>
+  <button class="btn" data-next>Начать 💫</button>
+</div></section>
+
+<section class="screen"><div class="card">
+  <h1>Один вопрос</h1>
+  <p>Ты знаешь, что ты очень классная?</p>
+  <button class="btn" data-next>Конечно 💖</button>
+  <button class="btn alt" data-next>Ну допустим 😏</button>
+  <button class="btn alt" id="no">Нет</button>
+</div></section>
+
+<section class="screen"><div class="card">
+  <h1>Это для тебя</h1>
+  <svg class="heart" id="heart" viewBox="0 0 32 29"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ac1"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient></defs>
+  <path fill="url(#g)" d="M23.6 0c-3 0-5.5 1.6-7.6 4.3C13.9 1.6 11.4 0 8.4 0 3.700 0 0 3.700 0 8.400c0 9.400 16 20.600 16 20.600s16-11.200 16-20.600C32 3.700 28.300 0 23.600 0z"/></svg>
+  <p id="hmsg">Нажми на сердечко 3 раза</p>
+  <button class="btn hide" id="hnext" data-next>Дальше 🌸</button>
+</div></section>
+
+<section class="screen"><div class="card">
+  <h1>Поймай 5 звёзд</h1>
+  <div class="bar"><b id="bar"></b></div>
+  <div id="field"></div>
+  <p id="smsg">Ловится <span id="cnt">0</span> из 5 ⭐</p>
+</div></section>
+
+<section class="screen"><div class="card">
+  <h1>Для тебя 💌</h1>
+  <div id="env"><span class="env" id="envel">💌</span><p>Нажми, чтобы открыть</p></div>
+  <div class="letter hide" id="letter"></div>
+</div></section>
+
+<script>
+const FINAL = {{ final_text|tojson }};
+const $ = s => document.querySelector(s), scr = [...document.querySelectorAll('.screen')], dots = [...document.querySelectorAll('.dots i')];
+let cur = 0, ac;
+function chime(f=880){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.5);
+  o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.5)}catch(e){}}
+function go(n){cur=n;scr.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i===n));
+  if(n===3)startGame();}
+dots[0].classList.add('on');
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=e=>{chime(660);burst(e.clientX,e.clientY,8);go(cur+1)});
+
+const EM=['💖','💗','🌸','✨','💕','🦋','⭐'];
+function floater(){const e=document.createElement('span');e.className='fx rise';e.textContent=EM[Math.random()*EM.length|0];
+  e.style.left=Math.random()*100+'vw';e.style.bottom='-40px';e.style.fontSize=(14+Math.random()*22)+'px';
+  e.style.animationDuration=(7+Math.random()*7)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),15000)}
+setInterval(floater,650);
+function burst(x,y,n=14){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='fx burst';e.textContent=EM[Math.random()*EM.length|0];
+  const a=Math.random()*6.28,d=50+Math.random()*110;e.style.left=x+'px';e.style.top=y+'px';e.style.fontSize=(14+Math.random()*14)+'px';
+  e.style.setProperty('--dx',Math.cos(a)*d+'px');e.style.setProperty('--dy',Math.sin(a)*d-30+'px');e.style.setProperty('--r',(Math.random()*360-180)+'deg');
+  document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}}
+addEventListener('pointerdown',e=>burst(e.clientX,e.clientY,4));
+
+// кнопка «Нет» убегает
+const no=$('#no');
+function dodge(e){e.preventDefault();no.style.position='fixed';
+  no.style.left=Math.max(10,Math.random()*(innerWidth-110))+'px';no.style.top=Math.max(10,Math.random()*(innerHeight-60))+'px';}
+no.addEventListener('pointerenter',dodge);no.addEventListener('pointerdown',dodge);
+
+// сердце
+let taps=0;const heart=$('#heart');
+heart.onclick=e=>{taps++;chime(520+taps*140);heart.classList.remove('pop');void heart.getBoundingClientRect();heart.classList.add('pop');
+  burst(e.clientX,e.clientY,12);
+  if(taps===1)$('#hmsg').textContent='Ещё раз 💓';
+  if(taps===2)$('#hmsg').textContent='Ещё один! 💞';
+  if(taps>=3){$('#hmsg').textContent='Оно бьётся только для тебя 💖';$('#hnext').classList.remove('hide')}};
+
+// игра
+let caught=0,timer=null;
+function startGame(){if(timer)return;caught=0;upd();spawn();timer=setInterval(spawn,850)}
+function upd(){$('#cnt').textContent=caught;$('#bar').style.width=caught*20+'%'}
+function spawn(){const f=$('#field'),s=document.createElement('span');s.className='star';s.textContent='⭐';
+  s.style.left=Math.random()*(f.clientWidth-44)+'px';s.style.animationDuration=(2.4+Math.random()*1.4)+'s';
+  s.onpointerdown=e=>{e.stopPropagation();if(s.dataset.d)return;s.dataset.d=1;caught++;chime(600+caught*110);
+    burst(e.clientX,e.clientY,10);s.remove();upd();
+    if(caught>=5){clearInterval(timer);f.innerHTML='';$('#smsg').textContent='Ура, ты справилась! 🎉';setTimeout(()=>go(4),1100)}};
+  s.onanimationend=()=>s.remove();f.appendChild(s)}
+
+// письмо
+$('#envel').onclick=e=>{$('#env').classList.add('hide');const L=$('#letter');L.classList.remove('hide');
+  chime(784);for(let i=0;i<6;i++)setTimeout(()=>burst(innerWidth*Math.random(),innerHeight*.4*Math.random()+40,16),i*260);
+  let i=0;(function t(){L.textContent=FINAL.slice(0,++i);if(i<FINAL.length)setTimeout(t,45);else L.classList.add('done')})()};
 </script>
-</body></html>
+</body>
+</html>
